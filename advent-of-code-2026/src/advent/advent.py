@@ -1,6 +1,6 @@
 from attrs import frozen
 from collections import Counter, defaultdict, namedtuple, deque
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, field
 from functools import lru_cache, cmp_to_key, reduce, cache
 from heapq import heappop, heappush
@@ -15,7 +15,7 @@ from itertools import (
 from math import ceil, inf, prod, remainder, gcd, floor, sqrt, dist
 from statistics import mean, median
 from sys import setrecursionlimit
-from typing import Any, Callable, Generator, Iterable, Sequence
+from typing import Any, Callable, Final, Generator, Iterable, Sequence
 import datetime as dt
 import matplotlib.pyplot as plt
 import networkx as nx  # type: ignore
@@ -23,6 +23,9 @@ import numpy as np
 import operator
 import re
 import timeit
+
+type Point = complex
+type Grid[T] = dict[Point, T]
 
 
 def binary_search(predicate: Callable[[int], bool], low: int, high: int) -> int | None:
@@ -81,22 +84,31 @@ def findf[T](pred: Callable[[T], bool], seq: Iterable[T]) -> T | None:
     return next((x for x in seq if pred(x)), None)
 
 
-all_dirs: tuple[complex, ...] = (-1j, 1 - 1j, 1, 1 + 1j, 1j, -1 + 1j, -1, -1 - 1j)
+all_dirs: Final[tuple[Point, ...]] = (
+    -1j,
+    1 - 1j,
+    1,
+    1 + 1j,
+    1j,
+    -1 + 1j,
+    -1,
+    -1 - 1j,
+)
 
 
 def grid_neighbors(
-    grid: dict[complex, Any], pos: complex, dirs: tuple[complex, ...] = all_dirs
-) -> list[complex]:
-    return [neighbor for dir in dirs if (neighbor := (pos + dir)) in grid]
+    grid: Mapping[Point, object], pos: Point, dirs: tuple[Point, ...] = all_dirs
+) -> list[Point]:
+    return [neighbor for d in dirs if (neighbor := (pos + d)) in grid]
 
 
 def grid_to_dict(
     lines: tuple[str, ...],
-    elem_filter=lambda x: True,
-    elem_transform=lambda x: x,
-    row_filter=lambda x: True,
-    row_transform=lambda x: x,
-) -> dict:
+    elem_filter: Callable[[str], bool] = lambda x: True,
+    elem_transform: Callable[[str], Any] = lambda x: x,
+    row_filter: Callable[[str], bool] = lambda x: True,
+    row_transform: Callable[[str], Any] = lambda x: x,
+) -> Grid[Any]:
     """
     Grids are very common in Advent of Code puzzles. This function makes it
     easier to convert a puzzles textual input into a dict representation of
