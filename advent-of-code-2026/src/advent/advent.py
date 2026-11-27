@@ -166,7 +166,7 @@ def iterate[T](fun: Callable[[T], T], arg: T, n: int) -> T:
 
 
 def partition[T](
-    seq: Sequence[T], pred: Callable[[T], bool]
+    seq: Iterable[T], pred: Callable[[T], bool]
 ) -> tuple[list[T], list[T]]:
     """
     Similar to filter, except a 2-tuple is returned: the items for which
