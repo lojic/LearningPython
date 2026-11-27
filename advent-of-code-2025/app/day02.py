@@ -10,7 +10,7 @@ def part2(s: str) -> bool:
     return any(True for i in range(1, (length // 2) + 1) if s[:i] * (length // i) == s)
 
 
-def solve(invalid: Callable[[str], bool]):
+def solve(invalid: Callable[[str], bool]) -> int:
     return sum(sum(n for n in range(left, right + 1) if invalid(str(n))) for left, right in input)
 
 
