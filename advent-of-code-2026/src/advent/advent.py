@@ -23,7 +23,6 @@ import operator
 import re
 import timeit
 
-
 T = TypeVar('T')
 U = TypeVar('U')
 V = TypeVar('V')
@@ -121,7 +120,16 @@ def grid_to_dict(
 def grid_word_search(
     grid: Sequence[Sequence[str]],
     word: str,
-    dirs: tuple[complex, ...] = (1 + 0j, 1 + 1j, 1j, -1 + 1j, -1 + 0j, -1 - 1j, -1j, 1 - 1j),
+    dirs: tuple[complex, ...] = (
+        1 + 0j,
+        1 + 1j,
+        1j,
+        -1 + 1j,
+        -1 + 0j,
+        -1 - 1j,
+        -1j,
+        1 - 1j,
+    ),
     offset: int = 0,
 ):
     """
@@ -143,7 +151,9 @@ def grid_word_search(
     for dir in dirs:
         for x in range(width):
             for y in range(height):
-                if word_list == [get(complex(x, y) + (n + offset) * dir) for n in range(len(word))]:
+                if word_list == [
+                    get(complex(x, y) + (n + offset) * dir) for n in range(len(word))
+                ]:
                     yield (x, y, dir)
 
 
