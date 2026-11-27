@@ -14,7 +14,7 @@ from itertools import (
 from math import ceil, inf, prod, remainder, gcd, floor, sqrt, dist
 from statistics import mean, median
 from sys import setrecursionlimit
-from typing import Any, Callable, Generator, Iterable, Sequence, TypeVar
+from typing import Any, Callable, Generator, Iterable, Sequence
 import datetime as dt
 import matplotlib.pyplot as plt
 import networkx as nx  # type: ignore
@@ -22,10 +22,6 @@ import numpy as np
 import operator
 import re
 import timeit
-
-T = TypeVar('T')
-U = TypeVar('U')
-V = TypeVar('V')
 
 
 def binary_search(predicate: Callable[[Any], bool], low: int, high: int) -> int | None:
@@ -55,7 +51,7 @@ def bool_list_to_decimal(lst: list[int]) -> int:
     return int("".join([str(n) for n in lst]), 2)
 
 
-def compose(f: Callable[[U], T], g: Callable[[V], U]) -> Callable[[V], T]:
+def compose[T, U, V](f: Callable[[U], T], g: Callable[[V], U]) -> Callable[[V], T]:
     """
     Compose two functions
     compose(f, g)(x) == f(g(x))
@@ -76,7 +72,7 @@ def file_to_lines(fname: str) -> list[str]:
         return myfile.read().splitlines()
 
 
-def findf(pred: Callable[[T], bool], seq: Sequence[T]):
+def findf[T](pred: Callable[[T], bool], seq: Sequence[T]):
     """
     Return the first element of a sequence satisfying the predicate,
     or None, if none is found.
@@ -157,7 +153,7 @@ def grid_word_search(
                     yield (x, y, dir)
 
 
-def iterate(fun: Callable[[T], T], arg: T, n: int) -> T:
+def iterate[T](fun: Callable[[T], T], arg: T, n: int) -> T:
     """Return the result of repeatedly applying fun to arg n times."""
     for _ in range(n):
         arg = fun(arg)
@@ -165,7 +161,9 @@ def iterate(fun: Callable[[T], T], arg: T, n: int) -> T:
     return arg
 
 
-def partition(seq: Sequence[T], pred: Callable[[T], bool]) -> tuple[list[T], list[T]]:
+def partition[T](
+    seq: Sequence[T], pred: Callable[[T], bool]
+) -> tuple[list[T], list[T]]:
     """
     Similar to filter, except a 2-tuple is returned: the items for which
     pred returns True, and the items for which pred returns False.
