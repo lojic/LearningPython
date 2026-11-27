@@ -23,13 +23,41 @@ from advent.advent import (
 
 
 def test_binary_search():
-    lst = [0, 1, 2, 3, 4, 5, 6, 7, 8]
-    idx = binary_search(lambda n: lst[n] >= 3, 0, len(lst) - 1)
+    lst1: list[int] = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+
+    # Found mid pack
+    idx = binary_search(lambda n: lst1[n] >= 3, 0, len(lst1) - 1)
     assert idx == 3
 
-    lst = ["apple", "banana", "cherry", "date", "kiwi", "strawberry"]
-    idx = binary_search(lambda n: lst[n] >= "cherry", 0, len(lst) - 1)
+    # Found first
+    idx = binary_search(lambda n: lst1[n] >= 0, 0, len(lst1) - 1)
+    assert idx == 0
+
+    # Found last
+    idx = binary_search(lambda n: lst1[n] >= 8, 0, len(lst1) - 1)
+    assert idx == 8
+
+    # Not found
+    idx = binary_search(lambda n: lst1[n] > 8, 0, len(lst1) - 1)
+    assert idx is None
+
+    lst2: list[str] = ["apple", "banana", "cherry", "date", "kiwi", "strawberry"]
+
+    # Found mid pack
+    idx = binary_search(lambda n: lst2[n] >= "cherry", 0, len(lst2) - 1)
     assert idx == 2
+
+    # Found first
+    idx = binary_search(lambda n: lst2[n] >= "apple", 0, len(lst2) - 1)
+    assert idx == 0
+
+    # Found last
+    idx = binary_search(lambda n: lst2[n] >= "strawberry", 0, len(lst2) - 1)
+    assert idx == 5
+
+    # Not found
+    idx = binary_search(lambda n: lst2[n] >= "zebra", 0, len(lst2) - 1)
+    assert idx is None
 
 
 def test_bool_list_to_decimal():

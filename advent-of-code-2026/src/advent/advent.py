@@ -33,18 +33,19 @@ def binary_search(predicate: Callable[[int], bool], low: int, high: int) -> int 
     Return the minimum index, n, for which predicate(n) is True.
     Return None if not found
     """
-    found = False
 
-    while high - low > 1:
-        n = int((low + high) / 2)  # int() truncates toward zero
+    result = None
 
-        if predicate(n):
-            found = True
-            high = n
+    while low <= high:
+        mid = (low + high) // 2
+
+        if predicate(mid):
+            result = mid
+            high = mid - 1
         else:
-            low = n
+            low = mid + 1
 
-    return high if found else None
+    return result
 
 
 def bool_list_to_decimal(lst: list[int]) -> int:
