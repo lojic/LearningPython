@@ -1,6 +1,6 @@
 from attrs import frozen
 from collections import Counter, defaultdict, namedtuple, deque
-from collections.abc import Iterator, Mapping
+from collections.abc import Callable, Generator, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 from functools import lru_cache, cmp_to_key, reduce, cache
 from heapq import heappop, heappush
@@ -15,7 +15,7 @@ from itertools import (
 from math import ceil, inf, prod, remainder, gcd, floor, sqrt, dist
 from statistics import mean, median
 from sys import setrecursionlimit
-from typing import Any, Callable, Final, Generator, Iterable, Sequence
+from typing import Any, Final
 import datetime as dt
 import matplotlib.pyplot as plt
 import networkx as nx  # type: ignore
@@ -84,7 +84,7 @@ def findf[T](pred: Callable[[T], bool], seq: Iterable[T]) -> T | None:
     return next((x for x in seq if pred(x)), None)
 
 
-all_dirs: Final[tuple[Point, ...]] = (
+ALL_DIRS: Final[tuple[Point, ...]] = (
     -1j,
     1 - 1j,
     1,
@@ -97,7 +97,7 @@ all_dirs: Final[tuple[Point, ...]] = (
 
 
 def grid_neighbors(
-    grid: Mapping[Point, object], pos: Point, dirs: tuple[Point, ...] = all_dirs
+    grid: Mapping[Point, object], pos: Point, dirs: tuple[Point, ...] = ALL_DIRS
 ) -> list[Point]:
     return [neighbor for d in dirs if (neighbor := (pos + d)) in grid]
 
@@ -129,7 +129,7 @@ def grid_to_dict(
 def grid_word_search(
     grid: Sequence[Sequence[str]],
     word: str,
-    dirs: tuple[complex, ...] = all_dirs,
+    dirs: tuple[complex, ...] = ALL_DIRS,
     offset: int = 0,
 ) -> Iterator[tuple[int, int, complex]]:
     """
@@ -225,7 +225,7 @@ def parse[T = str](
     `sep`, and apply `parser` to each.
     """
     fname = f'{root}/day{day:02}.txt'
-    the_file = open(fname, "r")
+    the_file = open(fname)
     text = the_file.read()
     if do_rstrip:
         text = text.rstrip()
