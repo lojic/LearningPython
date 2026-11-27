@@ -18,7 +18,7 @@ from sys import setrecursionlimit
 from typing import Any, Final
 import datetime as dt
 import matplotlib.pyplot as plt
-import networkx as nx  # type: ignore
+import networkx as nx
 import numpy as np
 import operator
 import re
