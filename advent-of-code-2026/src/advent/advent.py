@@ -203,9 +203,9 @@ def ints(text) -> tuple[int, ...]:
     return mapt(int, re.findall(r'-?[0-9]+', text))
 
 
-def mapt(fn, *args):
+def mapt[T, R](fn: Callable[[T], R], items: Iterable[T]) -> tuple[R, ...]:
     """map(fn, *args) and return the result as a tuple."""
-    return tuple(map(fn, *args))
+    return tuple(map(fn, items))
 
 
 def parse[T = str](
