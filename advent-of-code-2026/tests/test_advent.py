@@ -131,12 +131,12 @@ def test_grid_word_search():
     # " xsx  "
     grid = (" xmas ", "smm sx", " a am ", " smas ", " xsx  ")
     assert list(grid_word_search(grid, "xmas")) == [
+        (1, 4, (1 - 1j)),
         (1, 0, 1),
         (1, 0, (1 + 1j)),
         (1, 0, 1j),
         (5, 1, (-1 + 1j)),
         (3, 4, (-1 - 1j)),
-        (1, 4, (1 - 1j)),
     ]
 
 
@@ -209,4 +209,4 @@ def test_trunc():
 
 
 def test_words():
-    assert words("one, two...three MixedCase") == ["one", "two", "three", "MixedCase"]
+    assert words("one, two...three MixedCase") == ("one", "two", "three", "MixedCase")

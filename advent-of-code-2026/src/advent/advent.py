@@ -1,5 +1,6 @@
 from attrs import frozen
 from collections import Counter, defaultdict, namedtuple, deque
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from functools import lru_cache, cmp_to_key, reduce, cache
 from heapq import heappop, heappush
@@ -24,7 +25,7 @@ import re
 import timeit
 
 
-def binary_search(predicate: Callable[[Any], bool], low: int, high: int) -> int | None:
+def binary_search(predicate: Callable[[int], bool], low: int, high: int) -> int | None:
     """
     Return the minimum index, n, for which predicate(n) is True.
     Return None if not found
@@ -72,9 +73,9 @@ def file_to_lines(fname: str) -> list[str]:
         return myfile.read().splitlines()
 
 
-def findf[T](pred: Callable[[T], bool], seq: Sequence[T]):
+def findf[T](pred: Callable[[T], bool], seq: Iterable[T]) -> T | None:
     """
-    Return the first element of a sequence satisfying the predicate,
+    Return the first element of an iterable satisfying the predicate,
     or None, if none is found.
     """
     return next((x for x in seq if pred(x)), None)
@@ -116,18 +117,9 @@ def grid_to_dict(
 def grid_word_search(
     grid: Sequence[Sequence[str]],
     word: str,
-    dirs: tuple[complex, ...] = (
-        1 + 0j,
-        1 + 1j,
-        1j,
-        -1 + 1j,
-        -1 + 0j,
-        -1 - 1j,
-        -1j,
-        1 - 1j,
-    ),
+    dirs: tuple[complex, ...] = all_dirs,
     offset: int = 0,
-):
+) -> Iterator[tuple[int, int, complex]]:
     """
     Generate (x, y, direction) tuples for words in the grid. The
     dirs parameter specifies the allowable orientations, and the
@@ -140,7 +132,7 @@ def grid_word_search(
     height = len(grid)
     word_list = list(word)
 
-    def get(c):
+    def get(c: complex) -> str | None:
         x, y = int(c.real), int(c.imag)
         return grid[y][x] if 0 <= x < width and 0 <= y < height else None
 
@@ -198,7 +190,7 @@ def digits(text: str) -> tuple[int, ...]:
     return mapt(int, re.findall(r'[0-9]', text))
 
 
-def ints(text) -> tuple[int, ...]:
+def ints(text: str) -> tuple[int, ...]:
     """A tuple of all the integers in text, ignoring non-number characters."""
     return mapt(int, re.findall(r'-?[0-9]+', text))
 
@@ -247,12 +239,12 @@ def parse[T = str](
     return entries
 
 
-def positive_ints(text) -> tuple[int, ...]:
+def positive_ints(text: str) -> tuple[int, ...]:
     """A tuple of all the integers in text, ignoring non-number characters."""
     return mapt(int, re.findall(r'[0-9]+', text))
 
 
-def quantify(iterable: Iterable, pred: Callable[[Any], bool] = bool) -> int:
+def quantify[T](iterable: Iterable[T], pred: Callable[[T], bool] = bool) -> int:
     """Count the number of items in iterable for which pred is true."""
     return sum(1 for item in iterable if pred(item))
 
@@ -262,6 +254,6 @@ def trunc(s: str, left: int = 70, right: int = 25, dots: str = ' ... ') -> str:
     return s if len(s) <= left + right + len(dots) else s[:left] + dots + s[-right:]
 
 
-def words(text) -> list[str]:
+def words(text: str) -> tuple[str]:
     """A list of all the alphabetic words in text, ignoring non-letters."""
-    return re.findall(r'[a-zA-Z]+', text)
+    return tuple(re.findall(r'[a-zA-Z]+', text))
