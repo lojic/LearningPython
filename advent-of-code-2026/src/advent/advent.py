@@ -208,14 +208,14 @@ def mapt(fn, *args):
     return tuple(map(fn, *args))
 
 
-def parse(
+def parse[T = str](
     day: int,
-    parser: Callable[[str], Any] = str,
+    parser: Callable[[str], T] = str,
     sep: str = '\n',
     print_lines: int | None = None,
     root: str = 'app',
     do_rstrip: bool = True,
-) -> tuple:
+) -> tuple[T, ...]:
     """
     Split the day's input file into entries separated by
     `sep`, and apply `parser` to each.
