@@ -183,9 +183,21 @@ def test_partition():
 
 
 def test_atom():
-    assert atom(" 7 ") == 7
+    x = atom(" 7 ")
+    assert x == 7
+    assert isinstance(x, int)
+
+    x = atom(" 7.0 ")
+    assert x == 7
+    assert isinstance(x, int)
+
     assert atom(" 7.3 ") == 7.3
     assert atom(" s ") == " s "
+    assert atom("12345678901234567890") == 12345678901234567890  # larger than float
+    assert atom("inf") == "inf"
+    assert atom("-inf") == "-inf"
+    assert atom("infinity") == "infinity"
+    assert atom("nan") == "nan"
 
 
 def test_atoms():

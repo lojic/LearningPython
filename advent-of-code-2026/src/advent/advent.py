@@ -12,7 +12,7 @@ from itertools import (
     product as cross_product,
     groupby,
 )
-from math import ceil, inf, prod, remainder, gcd, floor, sqrt, dist
+from math import ceil, inf, isfinite, prod, remainder, gcd, floor, sqrt, dist
 from statistics import mean, median
 from sys import setrecursionlimit
 from typing import Any, Final
@@ -187,8 +187,17 @@ def partition[T](
 def atom(text: str) -> float | int | str:
     """Parse text into a single float or int or str."""
     try:
+        return int(text)
+    except ValueError:
+        pass
+
+    try:
         x = float(text)
-        return round(x) if round(x) == x else x
+
+        if not isfinite(x):
+            return text  # e.g. "inf" "nan"
+
+        return int(x) if x.is_integer() else x
     except ValueError:
         return text
 
