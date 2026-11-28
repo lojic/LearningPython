@@ -12,15 +12,15 @@ from itertools import (
     product as cross_product,
     groupby,
 )
-from math import ceil, inf, isfinite, prod, remainder, gcd, floor, sqrt, dist
+from math import ceil, inf, isfinite, prod, remainder, gcd, floor, lcm, sqrt, dist
 from pathlib import Path
 from statistics import mean, median
 from sys import setrecursionlimit
 from typing import Any, Final
 import datetime as dt
-import matplotlib.pyplot as plt
-import networkx as nx
-import numpy as np
+lazy import matplotlib.pyplot as plt
+lazy import networkx as nx
+lazy import numpy as np
 import operator
 import re
 import timeit
@@ -47,6 +47,7 @@ __all__ = [
     "floor",
     "gcd",
     "inf",
+    "lcm",
     "prod",
     "remainder",
     "sqrt",
