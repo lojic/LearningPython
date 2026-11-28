@@ -247,7 +247,8 @@ def partition[T](
     Similar to filter, except a 2-tuple is returned: the items for which
     pred returns True, and the items for which pred returns False.
     """
-    yes, no = [], []
+    yes: list[T] = []
+    no: list[T] = []
 
     for item in seq:
         (yes if pred(item) else no).append(item)
