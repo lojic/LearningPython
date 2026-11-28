@@ -1,6 +1,6 @@
 from attrs import frozen
 from collections import Counter, defaultdict, namedtuple, deque
-from collections.abc import Callable, Generator, Iterable, Iterator, Mapping, Sequence
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 from functools import lru_cache, cmp_to_key, reduce, cache
 from heapq import heappop, heappush
@@ -13,6 +13,7 @@ from itertools import (
     groupby,
 )
 from math import ceil, inf, isfinite, prod, remainder, gcd, floor, sqrt, dist
+from pathlib import Path
 from statistics import mean, median
 from sys import setrecursionlimit
 from typing import Any, Final
@@ -23,6 +24,79 @@ import numpy as np
 import operator
 import re
 import timeit
+
+__all__ = [
+    # Re-exported for day scripts (from advent import *)
+    "Counter",
+    "defaultdict",
+    "deque",
+    "namedtuple",
+    "cache",
+    "lru_cache",
+    "cmp_to_key",
+    "reduce",
+    "heappop",
+    "heappush",
+    "combinations",
+    "permutations",
+    "chain",
+    "count_from",
+    "cross_product",
+    "groupby",
+    "ceil",
+    "floor",
+    "gcd",
+    "inf",
+    "prod",
+    "remainder",
+    "sqrt",
+    "dist",
+    "mean",
+    "median",
+    "dataclass",
+    "field",
+    "frozen",
+    "setrecursionlimit",
+    "dt",
+    "np",
+    "nx",
+    "operator",
+    "plt",
+    "re",
+    "timeit",
+    "Any",
+    "Callable",
+    "Iterable",
+    "Iterator",
+    "Mapping",
+    "Sequence",
+    # Types
+    "Point",
+    "Grid",
+    # Helpers
+    "ALL_DIRS",
+    "atom",
+    "atoms",
+    "binary_search",
+    "bool_list_to_decimal",
+    "compose",
+    "decimal_to_bool_list",
+    "digits",
+    "file_to_lines",
+    "findf",
+    "grid_neighbors",
+    "grid_to_dict",
+    "grid_word_search",
+    "ints",
+    "iterate",
+    "mapt",
+    "non_negative_ints",
+    "parse",
+    "partition",
+    "quantify",
+    "trunc",
+    "words",
+]
 
 type Point = complex
 type Grid[T] = dict[Point, T]
@@ -73,8 +147,7 @@ def decimal_to_bool_list(n: int) -> list[int]:
 
 def file_to_lines(fname: str) -> list[str]:
     """Read a file and return a list of the lines in the file."""
-    with open(fname) as myfile:
-        return myfile.read().splitlines()
+    return Path(fname).read_text().splitlines()
 
 
 def findf[T](pred: Callable[[T], bool], seq: Iterable[T]) -> T | None:
@@ -222,30 +295,37 @@ def mapt[T, R](fn: Callable[[T], R], items: Iterable[T]) -> tuple[R, ...]:
     return tuple(map(fn, items))
 
 
+def non_negative_ints(text: str) -> tuple[int, ...]:
+    """A tuple of all the digit runs in text as non-negative ints. A '-' is
+    treated as a separator, not a sign: positive_ints("1-3") == (1, 3).
+    Use ints() when the input contains real negative numbers."""
+    return mapt(int, re.findall(r'[0-9]+', text))
+
+
 def parse[T = str](
     day: int,
     parser: Callable[[str], T] = str,
     sep: str = '\n',
     print_lines: int | None = None,
-    root: str = 'app',
+    root: str | Path = Path(__file__),
     do_rstrip: bool = True,
 ) -> tuple[T, ...]:
     """
     Split the day's input file into entries separated by
     `sep`, and apply `parser` to each.
     """
-    fname = f'{root}/day{day:02}.txt'
-    the_file = open(fname)
-    text = the_file.read()
+    path = Path(root) / f'day{day:02}.txt'
+    text = path.read_text(encoding='utf-8')
+
     if do_rstrip:
         text = text.rstrip()
-    the_file.close()
+
     entries = mapt(parser, text.split(sep))
 
     if print_lines:
         all_lines = text.splitlines()
         lines = all_lines[:print_lines]
-        head = f'{fname} ➜ {len(text)} chars, {len(all_lines)} lines; first {len(lines)} lines:'
+        head = f'{path} ➜ {len(text)} chars, {len(all_lines)} lines; first {len(lines)} lines:'
         dash = "-" * 100
 
         print(f'{dash}\n{head}\n{dash}')
@@ -259,11 +339,6 @@ def parse[T = str](
         )
 
     return entries
-
-
-def positive_ints(text: str) -> tuple[int, ...]:
-    """A tuple of all the integers in text, ignoring non-number characters."""
-    return mapt(int, re.findall(r'[0-9]+', text))
 
 
 def quantify[T](iterable: Iterable[T], pred: Callable[[T], bool] = bool) -> int:
