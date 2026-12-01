@@ -309,7 +309,7 @@ def parse[T = str](
     parser: Callable[[str], T] = str,
     sep: str = '\n',
     print_lines: int | None = None,
-    root: str | Path = Path(__file__),
+    root: str | Path = Path(__file__).parent,
     do_rstrip: bool = True,
 ) -> tuple[T, ...]:
     """
