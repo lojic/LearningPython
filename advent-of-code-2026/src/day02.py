@@ -7,7 +7,7 @@ start = 'r'
 
 
 def distance(src, dst):
-    return (pos[dst] - pos[src]) % 6 or 6
+    return (pos[dst] - pos[src]) % len(points) or len(points)
 
 
 def part1(program=program, distance=distance):
