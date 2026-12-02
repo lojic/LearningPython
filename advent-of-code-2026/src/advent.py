@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from functools import lru_cache, cmp_to_key, reduce, cache
 from heapq import heappop, heappush
 from itertools import (
+    pairwise,
     permutations,
     combinations,
     chain,
