@@ -5,13 +5,14 @@ from dataclasses import dataclass, field
 from functools import lru_cache, cmp_to_key, reduce, cache
 from heapq import heappop, heappush
 from itertools import (
+    batched,
+    chain,
+    combinations,
+    count as count_from,
+    groupby,
     pairwise,
     permutations,
-    combinations,
-    chain,
-    count as count_from,
     product as cross_product,
-    groupby,
 )
 from math import ceil, inf, isfinite, prod, remainder, gcd, floor, lcm, sqrt, dist
 from pathlib import Path
