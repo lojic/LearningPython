@@ -4,7 +4,7 @@ setrecursionlimit(5000)
 buttons = parse(5, str.split)[0]
 
 
-def press_button(val: int, button: str) -> str | None:
+def press_button(val: int, button: str) -> int | None:
     button = button[1:-1]  # strip [ ]
 
     if m := re.fullmatch(r'(\d+)', button):  # [A]
