@@ -41,23 +41,28 @@ def get_coordinates(G):
     )
 
 
+def same_orientation(oi, oj, ni, nj):
+    return np.sign(np.linalg.det(np.column_stack([oi, oj]))) == np.sign(
+        np.linalg.det(np.column_stack([ni, nj]))
+    )
+
+
 G = nx.Graph()
 for id, *nodes in input:
     for node in nodes:
         G.add_edge(id, node)
 
-v1, v2, v3, vg = get_coordinates(G)
+v1, v2, v3, v2026 = get_coordinates(G)
 oi = v2 - v1  # i basis vector
-oj = v3 - v1  # j basis ector
-w1 = np.array([47.0, 30.0])  # New origin
-ni = np.array([29.0, 59.0]) - w1  # New i basis vector
-nj = np.array([56.0, 35.0]) - w1  # New j basis vector
-goal = vg - v1  # Goal vector
+oj = v3 - v1  # j basis vector
+new_origin = np.array([47.0, 30.0])
+ni = np.array([29.0, 59.0]) - new_origin  # New i basis vector
+nj = np.array([56.0, 35.0]) - new_origin  # New j basis vector
+goal = v2026 - v1  # Goal vector
 
-if np.sign(np.linalg.det(np.column_stack([oi, oj]))) != np.sign(
-    np.linalg.det(np.column_stack([ni, nj]))
-):
-    oi[0] = -oi[0]  # Different orientations, so flip basis and goal vectors
+if not same_orientation(oi, oj, ni, nj):
+    # Different orientation, flip basis and goal vectors
+    oi[0] = -oi[0]
     oj[0] = -oj[0]
     goal[0] = -goal[0]
 
@@ -66,7 +71,7 @@ angle_deg = np.degrees(np.arccos(np.clip(np.dot(oi, ni), -1.0, 1.0)))
 for i in range(round(angle_deg) // 90):
     goal[0], goal[1] = -goal[1], goal[0]  # Rotate 90 degrees
 
-goal += w1  # Translate to new origin
+goal += new_origin  # Translate to new origin
 
 assert nx.center(G)[0] == 397  # Part 1
 assert np.array_equal(goal, np.array([27, 49]))  # Part 2
