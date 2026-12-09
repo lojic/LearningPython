@@ -172,6 +172,13 @@ ALL_DIRS: Final[tuple[Point, ...]] = (
     -1 - 1j,
 )
 
+CARDINAL_DIRS: Final[tuple[Point, ...]] = (
+    -1j,  # Up
+    1,  # Right
+    1j,  # Down
+    -1,  # Left
+)
+
 
 def grid_neighbors(
     grid: Mapping[Point, object], pos: Point, dirs: tuple[Point, ...] = ALL_DIRS
