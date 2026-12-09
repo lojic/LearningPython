@@ -20,8 +20,8 @@ for row, line in enumerate(parse(7, atoms)):
 
 A = np.zeros((len(b), len(variables)))
 
-for row, col, val in equations:
-    A[row, col] = val
+for row, col, coeff in equations:
+    A[row, col] = coeff
 
 solution = np.linalg.lstsq(A, b)[0]  # Least squares matrix solution
 
