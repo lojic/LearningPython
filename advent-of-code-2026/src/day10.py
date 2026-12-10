@@ -80,6 +80,9 @@ def broadcast_instructions(region):
     There are some interesting aspects for this Part 2. Since we're searching multiple robots
     concurrently, I compute f(n) = g(n) + h(n) for each robot, and then use the sum of individual
     robot total costs for the overall total cost value to be used in the priority queue.
+
+    In an earlier version, I just summed the heuristic (Manhattan Distance) for the robots, and
+    then added a single depth. This is *much* worse :)
     """
     robots = tuple(ordered_chars(region, '@'))
     shelters = tuple(ordered_chars(region, 'S'))
