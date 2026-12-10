@@ -22,6 +22,7 @@ def ordered_chars(region, c):
 
 
 def min_instructions(region, robot):
+    """Breadth First Search"""
     seen = {robot}
     q = deque([(robot, 0)])  # position, depth
 
@@ -49,8 +50,12 @@ def part1():
 # Part 2 -----------------------------------------------------------------------
 
 
-def heuristic(robots, shelters, depth):
-    """Sum of Manhattan Distance and depth for each robot"""
+def total_cost(robots, shelters, depth):
+    """
+    Cost, g(n) is depth
+    Heuristic, h(n) is Manhattan Distance
+    Total cost, f(n) = g(n) + h(n)
+    """
     return sum(
         abs(robots[i].real - shelters[i].real)
         + abs(robots[i].imag - shelters[i].imag)
@@ -66,11 +71,22 @@ def move(region, pos, delta):
 
 
 def broadcast_instructions(region):
+    """
+    A* Search
+    Cost function, g(n), is depth
+    Heuristic function, h(n), is Manhattan Distance
+    Total cost, f(n) = g(n) + h(n)
+
+    There are some interesting aspects for this Part 2. Since we're searching multiple robots
+    concurrently, I compute f(n) = g(n) + h(n) for each robot, and then use the sum of individual
+    robot total costs for the overall total cost value to be used in the priority queue.
+    """
     robots = tuple(ordered_chars(region, '@'))
     shelters = tuple(ordered_chars(region, 'S'))
     seq = count_from()
     seen = {robots}
-    q = [(heuristic(robots, shelters, 0), 0, next(seq), robots)]
+    # Priority queue using heappush() and heappop()
+    q = [(total_cost(robots, shelters, 0), 0, next(seq), robots)]
 
     while q:
         _, depth, _, robots = heappop(q)
@@ -85,7 +101,7 @@ def broadcast_instructions(region):
 
             if t != robots and t not in seen:
                 seen.add(t)
-                heappush(q, (heuristic(t, shelters, depth), depth, next(seq), t))
+                heappush(q, (total_cost(t, shelters, depth), depth, next(seq), t))
 
 
 def part2():
