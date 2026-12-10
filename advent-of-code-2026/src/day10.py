@@ -53,15 +53,23 @@ def part1():
 def total_cost(robots, shelters, depth):
     """
     Cost, g(n) is depth
-    Heuristic, h(n) is Manhattan Distance
+    Heuristic, h(n) is maximum Manhattan Distance for a single robot
     Total cost, f(n) = g(n) + h(n)
+
+    I had two false starts with the heuristic function!
+    1. I started by summing all the Manhattan distances of the robots, and then added the depth
+    2. Next version, I computed distance + depth for *each* robot, and took the sum
+
+    Both are not admissable, i.e. they can overestimate the total cost, so they *could* give
+    an incorrect answer. They both worked on my data. The first was very slow.
+
+    The current, fixed, version is both admissable (it's not possible to complete in less steps
+    than the longest Manhattan distance) and twice as fast :)
     """
-    return sum(
-        abs(robots[i].real - shelters[i].real)
-        + abs(robots[i].imag - shelters[i].imag)
-        + depth
-        for i in range(len(robots))
+    manhattan = lambda i: abs(robots[i].real - shelters[i].real) + abs(
+        robots[i].imag - shelters[i].imag
     )
+    return depth + max(manhattan(i) for i in range(len(robots)))
 
 
 def move(region, pos, delta):
@@ -72,17 +80,7 @@ def move(region, pos, delta):
 
 def broadcast_instructions(region):
     """
-    A* Search
-    Cost function, g(n), is depth
-    Heuristic function, h(n), is Manhattan Distance
-    Total cost, f(n) = g(n) + h(n)
-
-    There are some interesting aspects for this Part 2. Since we're searching multiple robots
-    concurrently, I compute f(n) = g(n) + h(n) for each robot, and then use the sum of individual
-    robot total costs for the overall total cost value to be used in the priority queue.
-
-    In an earlier version, I just summed the heuristic (Manhattan Distance) for the robots, and
-    then added a single depth. This is *much* worse :)
+    A* Search (see total_cost function above)
     """
     robots = tuple(ordered_chars(region, '@'))
     shelters = tuple(ordered_chars(region, 'S'))
